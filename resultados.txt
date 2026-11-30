@@ -1,0 +1,5 @@
+OK: insercao e duplicidade
+OK: tres buscas e colisao hash
+OK: ordenacao
+OK: atualizacao, grafo e exclusao
+OK: persistencia e reutilizacao com outro tipo
