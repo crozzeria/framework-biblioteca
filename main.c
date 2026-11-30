@@ -146,29 +146,35 @@ int main(void) {
                     puts("Relacao invalida.");
                 }
                 break;
-            case 10:
+                       case 10:
                 i = buscar_hash(&c, k);
+
                 if (i < 0) {
                     puts("Livro nao encontrado.");
-                }
-                else {
+                } else {
                     int total = 0;
+
                     for (int j = 0; j < c.n; j++) {
                         if (c.grafo[i][j]) {
+                            mostrar(&c, j);
+                            total++;
+                        }
                     }
-                        mostrar(&c, j);
-                        total++;
-                    }
+
                     if (!total) {
                         puts("Sem relacionados.");
                     }
                 }
                 break;
         }
+
         if (ok) {
-            puts(salvar(&c, "biblioteca.dat") ? "Operacao concluida." : "Alteracao em memoria; falha ao salvar.");
+            puts(salvar(&c, "biblioteca.dat") ?
+                 "Operacao concluida." :
+                 "Alteracao em memoria; falha ao salvar.");
         }
     }
+
     liberar(&c);
     return 0;
 }
